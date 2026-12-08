@@ -1,6 +1,7 @@
 
 import React, { useState } from "react";
 import axios from "axios";
+import API_BASE_URL from "../config";
 
 function PdfReport() {
 
@@ -41,7 +42,7 @@ function PdfReport() {
             }
 
             const response = await axios.get(
-                `http://localhost:8080/reports/${endpoint}/pdf`,
+                `${API_BASE_URL}/reports/${endpoint}/pdf`,
                 {
                     params: params,
                     responseType: "blob"

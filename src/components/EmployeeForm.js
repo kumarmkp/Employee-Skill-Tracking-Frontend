@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import API_BASE_URL from "../config";
 
 function EmployeeForm({ loadEmployees, selectedEmployee, clearSelection }) {
 
@@ -57,7 +58,7 @@ function EmployeeForm({ loadEmployees, selectedEmployee, clearSelection }) {
   const loadSkills = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:8080/skills"
+        `${API_BASE_URL}/skills`
       );
 
       setSkills(response.data);
@@ -238,7 +239,7 @@ function EmployeeForm({ loadEmployees, selectedEmployee, clearSelection }) {
     try {
       if (employee.id) {
         await axios.put(
-          `http://localhost:8080/employees/${employee.id}`,
+          `${API_BASE_URL}/employees/${employee.id}`,
           { ...employee }
         );
       } else {
@@ -246,7 +247,7 @@ function EmployeeForm({ loadEmployees, selectedEmployee, clearSelection }) {
         delete newEmployee.id;
 
         await axios.post(
-          "http://localhost:8080/employees",
+          `${API_BASE_URL}/employees`,
           newEmployee
         );
       }

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import API_BASE_URL from "../config";
 
 function EmployeeProfile() {
 
@@ -32,7 +33,7 @@ useEffect(() => {
     try {
 
       const response = await axios.get(
-        `http://localhost:8080/employees/${id}`
+        `${API_BASE_URL}/employees/${id}`
       );
 
       setEmployee(response.data);
@@ -49,7 +50,7 @@ useEffect(() => {
     try {
 
       const response = await axios.get(
-        `http://localhost:8080/employees/${id}/recommend-skills`
+        `${API_BASE_URL}/employees/${id}/recommend-skills`
       );
 
       setRecommendation(response.data);
@@ -72,7 +73,7 @@ useEffect(() => {
     try {
 
       const response = await axios.get(
-        `http://localhost:8080/training-progress/${employeeId}/${skill}`
+        `${API_BASE_URL}/training-progress/${employeeId}/${skill}`
       );
 
       if (response.data) {
@@ -121,7 +122,7 @@ useEffect(() => {
     if (!current || current.progress === 0) {
 
       await axios.post(
-        "http://localhost:8080/training-progress/update",
+        `${API_BASE_URL}/training-progress/update`,
         {
           employeeId: user.employeeId,
           skillName: skill,
@@ -162,7 +163,7 @@ useEffect(() => {
     }
 
     await axios.post(
-      "http://localhost:8080/training-progress/update",
+      `${API_BASE_URL}/training-progress/update`,
       {
         employeeId: user.employeeId,
         skillName: skill,
@@ -179,7 +180,7 @@ useEffect(() => {
     const user = JSON.parse(localStorage.getItem("user"));
 
     await axios.post(
-      "http://localhost:8080/training-progress/update",
+      `${API_BASE_URL}/training-progress/update`,
       {
         employeeId: user.employeeId,
         skillName: skill,

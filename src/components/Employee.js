@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import API_BASE_URL from "../config";
 import EmployeeForm from "./EmployeeForm";
 
 function Employee({ view = "all", onAddNewEmployee }) {
@@ -20,7 +21,7 @@ function Employee({ view = "all", onAddNewEmployee }) {
   const loadEmployees = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:8080/employees"
+        `${API_BASE_URL}/employees`
       );
       setEmployees(response.data);
     } catch (error) {
@@ -40,7 +41,7 @@ function Employee({ view = "all", onAddNewEmployee }) {
     if (window.confirm("Delete this employee?")) {
       try {
         await axios.delete(
-          `http://localhost:8080/employees/${id}`
+          `${API_BASE_URL}/employees/${id}`
         );
         await loadEmployees();
       } catch (error) {
@@ -52,7 +53,7 @@ function Employee({ view = "all", onAddNewEmployee }) {
   const getRecommendation = async (id) => {
     try {
       const response = await axios.get(
-        `http://localhost:8080/employees/${id}/recommend-skills`
+        `${API_BASE_URL}/employees/${id}/recommend-skills`
       );
       setRecommendation(response.data);
     } catch (error) {

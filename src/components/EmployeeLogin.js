@@ -1,6 +1,7 @@
 import React,{useState} from "react";
 import {useNavigate} from "react-router-dom";
 import axios from "axios";
+import API_BASE_URL from "../config";
 
 
 function EmployeeLogin(){
@@ -19,7 +20,7 @@ e.preventDefault();
 try{
 
 const response=await axios.post(
-"http://localhost:8080/auth/login",
+`${API_BASE_URL}/auth/login`,
 {
 email,
 password

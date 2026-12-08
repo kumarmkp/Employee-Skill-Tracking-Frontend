@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import API_BASE_URL from "../config";
 
 function TrainingProgress() {
 
@@ -15,7 +16,7 @@ function TrainingProgress() {
     try {
 
       const response = await axios.get(
-        "http://localhost:8080/training-progress"
+        `${API_BASE_URL}/training-progress`
       );
 
       setProgressList(response.data);
